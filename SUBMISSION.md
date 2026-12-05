@@ -7,7 +7,7 @@
 - **Institution:** VIT Bhopal University
 - **College Roll Number:** 23BAI10988
 - **GitHub Repository:** https://github.com/Sanskriti199/high-precision-bond-engine-challenge1
-- **Target Commit Hash:** 
+- **Target Commit Hash:** 9a71461dc7ca5b324f44ee7659e98be13289c89c
 
 ### 1. Problem Definition
 
@@ -93,9 +93,22 @@ The current implementation uses contractual accrual dates for discounting and ad
 
 ### 8. AI Assistance Audit Log
 
-AI assistance was used during development for coding guidance, debugging support and test-case review.
+*AI tools utilized:*
 
-One identified implementation issue involved using adjusted payment dates for discounting cash flows. This caused discrepancies in par-bond valuation around adjusted payment dates. The issue was diagnosed through financial invariant tests and corrected by using contractual accrual dates for discounting while retaining adjusted payment dates for payment eligibility.
+ChatGPT (OpenAI): Used for coding guidance, implementation support, debugging, reviewing test cases and documentation.
 
-The final implementation was tested locally, and the reported test results and benchmark measurements were obtained by executing the project.
+Visual Studio Code: Used as the development environment.
 
+Python, pytest and Hypothesis: Used for implementation, automated testing and property-based validation.
+
+Development and Validation: The bond pricing engine was developed as a modular Python application covering day-count conventions, coupon schedules, pricing, yield calculations, risk metrics, demand elasticity and batch processing. Implementation decisions and financial calculations were checked through execution and automated testing.
+
+Example of an Incorrect Logic and Its Correction:
+
+During development, a suggested pricing approach used adjusted payment dates for discounting cash flows instead of contractual cash-flow dates. This resulted in discrepancies in bond valuation around weekends and holidays.
+
+The issue was identified while checking par-bond valuation and price-yield consistency. The calculation was corrected to use contractual dates for discounting, while adjusted payment dates were retained for payment eligibility.
+
+The final implementation was validated using unit tests and property-based tests, with 153 tests passing.
+
+AI suggestions were used as development assistance and were not accepted without technical verification.
