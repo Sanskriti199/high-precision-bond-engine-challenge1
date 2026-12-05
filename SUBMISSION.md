@@ -1,6 +1,13 @@
-
 # Yubi Engineering Campus Challenge
 ## Problem 1: High-Precision Bond Pricing Engine
+
+### Candidate Details
+
+- **Candidate Name:** Sanskriti Mittal
+- **Institution:** VIT Bhopal University
+- **College Roll Number:** 23BAI10988
+- **GitHub Repository:** https://github.com/Sanskriti199/high-precision-bond-engine-challenge1
+- **Target Commit Hash:** 
 
 ### 1. Problem Definition
 
@@ -8,7 +15,7 @@ The objective is to build a bond pricing engine that accurately handles fixed-in
 
 ### 2. Solution Approach
 
-The solution is implemented in Python 3.11 with financial calculations performed using `decimal.Decimal` to avoid binary floating-point errors.
+The solution is implemented in Python 3.11, with financial calculations performed using `decimal.Decimal` to avoid binary floating-point errors.
 
 The implementation is divided into independent modules:
 
@@ -20,21 +27,23 @@ The implementation is divided into independent modules:
 - `engine.py`: Provides single-bond and batch pricing, along with CSV and JSON input/output.
 - `benchmark.py`: Measures throughput, execution time and individual-bond latency percentiles.
 
-### 3. User Interface
+### 3. User Interface Design
 
 The application exposes a command-line interface. Users provide a CSV or JSON input file and specify an output path. The engine processes the records and writes structured pricing and analytics results.
 
 This interface supports repeatable execution and integration into automated workflows.
 
-### 4. System Architecture
+### 4. System Architecture and Technical Approach
 
 The architecture follows a modular processing flow:
 
 Input CSV/JSON → Input Validation → Coupon Schedule → Day-Count Calculation → Bond Pricing → Risk and Demand Analytics → Output Serialization.
 
+Financial calculations use Decimal arithmetic for numerical precision. Coupon schedules and cash flows are generated using configurable bond conventions. Yield-to-maturity is solved using Newton-Raphson with a Brent fallback.
+
 The benchmark module independently measures the performance of the batch engine.
 
-### 5. Invariants and Edge Cases
+### 5. Invariants, Concurrency and Edge Conditions
 
 The implementation is tested against important financial and numerical properties:
 
@@ -51,18 +60,30 @@ The implementation is tested against important financial and numerical propertie
 
 Unit tests and Hypothesis property-based tests are used to validate behavior across generated inputs.
 
-### 6. Benchmarks
+The current implementation processes batches through its Python execution pipeline. Parallel batch execution is a potential future optimization and is not claimed as an implemented concurrency feature.
 
-The benchmark module reports:
+### 6. Empirical Benchmarks and Performance Metrics
 
-- Bonds processed per second.
-- Average and total batch execution time.
-- p50, p95 and p99 individual-bond latency.
-- Runtime environment details.
+The engine was benchmarked locally on Windows using Python 3.11.4 and NumPy 2.2.6.
 
-Measured values are provided in the generated `benchmark_report.json`, rather than assumed in advance.
+**Test configuration:**
+- Bonds per batch: 2
+- Measured iterations: 3
+- Warm-up runs: 1
+- Total measured bonds: 6
 
-### 7. Trade-offs and 10x Scaling Bottlenecks
+**Observed results:**
+- Throughput: 940.73 bonds/second
+- Average batch execution time: 2.126 ms
+- p50 individual latency: 1.1953 ms
+- p95 individual latency: 1.5138 ms
+- p99 individual latency: 1.5576 ms
+
+The test suite completed with **153 passing tests in 6.30 seconds**.
+
+These are preliminary measurements on a small sample dataset, not a large-scale capacity benchmark. Detailed environment information is available in `benchmark_report.json`.
+
+### 7. Trade-off Analysis and Scalability Limits
 
 Decimal arithmetic is prioritized over floating-point vectorization because financial precision is essential. NumPy is used for batch data handling and benchmark statistics, while core valuation remains Decimal-based.
 
@@ -70,22 +91,11 @@ The main scaling bottlenecks are repeated coupon schedule generation, repeated n
 
 The current implementation uses contractual accrual dates for discounting and adjusted payment dates for payment eligibility. It does not separately model the additional time value caused by delayed weekend or holiday payments.
 
+### 8. AI Assistance Audit Log
 
-### 8. Benchmarks
+AI assistance was used during development for coding guidance, debugging support and test-case review.
 
-The engine was benchmarked locally on Windows using Python 3.11.4 and NumPy 2.2.6.
+One identified implementation issue involved using adjusted payment dates for discounting cash flows. This caused discrepancies in par-bond valuation around adjusted payment dates. The issue was diagnosed through financial invariant tests and corrected by using contractual accrual dates for discounting while retaining adjusted payment dates for payment eligibility.
 
-Test configuration:
-- Bonds per batch: 2
-- Measured iterations: 3
-- Warm-up runs: 1
-- Total measured bonds: 6
+The final implementation was tested locally, and the reported test results and benchmark measurements were obtained by executing the project.
 
-Observed results:
-- Throughput: 940.73 bonds/second
-- Average batch execution time: 2.126 ms
-- p50 individual latency: 1.1953 ms
-- p95 individual latency: 1.5138 ms
-- p99 individual latency: 1.5576 ms
-
-These are preliminary measurements on a small sample dataset, not a large-scale capacity benchmark. Detailed environment information is available in benchmark_report.json.
